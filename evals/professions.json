@@ -1,0 +1,119 @@
+[
+ {
+  "search_preferences": {
+   "profession": "Registered Nurse",
+   "job_types": [
+    "full-time"
+   ],
+   "level": "mid"
+  },
+  "background": "A registered nurse with four years on hospital wards. Available from next month.",
+  "openings": [
+   {
+    "id": "registered-nurse-1",
+    "title": "Staff Nurse, Medical Ward",
+    "company": "Alderline",
+    "location": "Remote, Worldwide",
+    "about": "Full-time days. Asks three years of ward experience.",
+    "eligible": 1
+   },
+   {
+    "id": "registered-nurse-2",
+    "title": "Registered Nurse, Outpatients",
+    "company": "Brightwell Labs",
+    "location": "Remote, Worldwide",
+    "about": "Full-time clinic role. Registration and two years needed.",
+    "eligible": 1
+   },
+   {
+    "id": "registered-nurse-3",
+    "title": "Senior Nurse Manager",
+    "company": "Cartwheel",
+    "location": "Remote, Worldwide",
+    "about": "Asks ten years, five of them managing a unit.",
+    "eligible": 0
+   },
+   {
+    "id": "registered-nurse-4",
+    "title": "Ward Nurse",
+    "company": "Driftwood Systems",
+    "location": "Remote, Worldwide",
+    "about": "A six-week unpaid placement for first-year students.",
+    "eligible": 0
+   }
+  ]
+ },
+ {
+  "search_preferences": {
+   "profession": "Graphic Designer",
+   "job_types": [
+    "contract",
+    "part-time"
+   ],
+   "level": "entry"
+  },
+  "background": "A recent design graduate with a portfolio of brand and print work. Can work 25 hours a week.",
+  "openings": [
+   {
+    "id": "graphic-designer-1",
+    "title": "Junior Graphic Designer (Contract)",
+    "company": "Fernhill",
+    "location": "Remote, Worldwide",
+    "about": "Three-month contract. A portfolio is enough.",
+    "eligible": 1
+   },
+   {
+    "id": "graphic-designer-2",
+    "title": "Part-time Designer",
+    "company": "Gablework",
+    "location": "Remote, Worldwide",
+    "about": "20 hours a week making posters and social images.",
+    "eligible": 1
+   },
+   {
+    "id": "graphic-designer-3",
+    "title": "Graphic Designer, Contract",
+    "company": "Harrowfield",
+    "location": "Remote, Worldwide",
+    "about": "Requires seven years at an agency.",
+    "eligible": 0
+   },
+   {
+    "id": "graphic-designer-4",
+    "title": "Interior Designer (Contract)",
+    "company": "Inkstone",
+    "location": "Remote, Worldwide",
+    "about": "Plans office layouts. Needs an architecture licence.",
+    "eligible": 0
+   }
+  ]
+ },
+ {
+  "search_preferences": {
+   "profession": "Accountant",
+   "job_types": [
+    "internship"
+   ],
+   "level": "entry"
+  },
+  "background": "A final-year commerce student who knows bookkeeping and spreadsheets.",
+  "openings": [
+   {
+    "id": "accountant-1",
+    "title": "Accounting Intern",
+    "company": "Kitebridge",
+    "location": "Remote, Worldwide",
+    "about": "Six months helping to close monthly books. Students welcome.",
+    "eligible": 1
+   },
+   {
+    "id": "accountant-2",
+    "title": "Accountant Intern",
+    "company": "Larkmoor",
+    "location": "Remote, Worldwide",
+    "about": "Open to qualified chartered accountants only.",
+    "eligible": 0
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "first_name": "Example",
+ "last_name": "Candidate",
+ "email": "candidate@example.com",
+ "goal": "Get interviews for software and AI internships that fit the stated limits.",
+ "search_preferences": {},
+ "pitch": {
+  "background": "Fictional candidate. Final-year B.Tech Computer Science student in Bengaluru, India, CGPA 8.4, graduating in 2027. Less than one year of experience, all internships. Languages and frameworks: Python, JavaScript, TypeScript, React, Next.js, Node.js, Express, SQL, MongoDB, and basic machine learning and LLM APIs. Does not know Java, PHP, Dart, Swift or WordPress. Speaks English and Hindi.",
+  "availability": "Available now, full time, for up to six months. Limits: the job must be building software, AI or automation, and not testing, security testing, data analysis, network administration, content, sales or hardware. It must be an internship or need under two years of experience. It must be remote and open to someone in India, or on site in Bengaluru, Hyderabad or Chennai. Authorized to work in India only. If a stipend range is stated, its lower end must be at least 5,000 INR a month. The job must use at least one of the candidate's languages or frameworks; SQL alone is not enough.",
+  "work": [
+   "Built a web app for booking college labs with Next.js, Node.js and MongoDB, used by 200 students.",
+   "Built a Python service that answers questions about course notes with an LLM API and vector search.",
+   "Two-month internship writing React components and REST APIs in TypeScript."
+  ]
+ }
+}

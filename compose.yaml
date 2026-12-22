@@ -1,0 +1,26 @@
+# docker compose up -d     then open http://127.0.0.1:8765
+# The project folder is shared with the containers, so profile.json, .env and jobs.db stay on your disk.
+x-app: &app
+  build: .
+  image: job-hunter
+  user: "${UID:-1000}:${GID:-1000}"
+  volumes: [".:/app"]
+  init: true
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+services:
+  web:
+    <<: *app
+    command: python -m jobhunter.web
+    ports: ["127.0.0.1:8765:8765"]  # keep the address: without it, anyone on your network could reach the dashboard
+  agent:
+    <<: *app
+    command: python -m jobhunter.agent loop
+    shm_size: 1gb
+    mem_limit: 3g
+  watch:
+    <<: *app
+    command: python -m jobhunter.watcher
+    shm_size: 1gb
+    mem_limit: 3g

@@ -1,0 +1,38 @@
+{
+  "first_name": "Example",
+  "last_name": "Candidate",
+  "email": "candidate@example.com",
+  "phone": "",
+  "location": "",
+  "linkedin": "",
+  "github": "",
+  "resume": "resume.pdf",
+  "school": "",
+  "degree": "",
+  "graduation": "",
+  "discipline": "",
+  "start_date": "",
+  "authorized_countries": [],
+  "answers": {},
+  "screening_facts": [],
+  "goal": "Get interviews for roles that truly fit me.",
+  "search_preferences": {
+    "role_keywords": [
+      "software",
+      "developer"
+    ],
+    "cities": [],
+    "skills": [
+      "Python"
+    ],
+    "remote_regions": [],
+    "remote": true,
+    "minimum_monthly_inr": 0
+  },
+  "pitch": {
+    "offer": "Describe the role you seek.",
+    "background": "Describe your experience.",
+    "availability": "Describe when and where you can work.",
+    "work": []
+  }
+}

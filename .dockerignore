@@ -1,0 +1,12 @@
+.git
+.venv
+ui/node_modules
+*.db*
+.env*
+profile.json
+resume.yaml
+*.pdf
+documents
+drafts
+addons
+.internshala*

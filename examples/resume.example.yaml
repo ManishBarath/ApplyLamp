@@ -1,0 +1,16 @@
+cv:
+  name: Example Candidate
+  email: candidate@example.com
+  phone: "+12025550123"
+  social_networks: []
+  sections:
+    education: []
+    experience: []
+    projects:
+      - name: Example project
+        highlights:
+          - Replace this example with a project you built and its outcome.
+    technical_skills:
+      - label: Languages
+        details: Python
+    achievements: []

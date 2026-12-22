@@ -1,0 +1,14 @@
+[Unit]
+Description=job-hunter watcher: act on new openings within minutes
+After=network-online.target
+
+[Service]
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart="@PROJECT_ROOT@/.venv/bin/python" -m jobhunter.watcher
+Restart=on-failure
+RestartSec=60
+Nice=10
+MemoryMax=3G
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+[project]
+name = "job-hunter"
+version = "0.1.0"
+description = "An agent that finds, judges and applies to jobs on your own computer"
+requires-python = ">=3.12"
+license = "MIT"
+readme = "README.md"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["ui"]
+
+[tool.ruff.lint]
+# Errors, unused code, import order, likely bugs, outdated syntax, simplifications and functions that grew too complex.
+select = ["E", "F", "I", "B", "UP", "SIM", "C90", "RUF100"]
+ignore = ["E501", "E702", "E731", "SIM102", "SIM105", "SIM108", "SIM115", "B008", "B905"]  # the formatter keeps lines short, except long texts
+mccabe.max-complexity = 20
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+"scripts/*" = ["E402"]
+"evals/*" = ["E402"]

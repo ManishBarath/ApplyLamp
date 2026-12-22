@@ -1,0 +1,11 @@
+[Unit]
+Description=job-hunter agent: one round of searching, tailoring and applying
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart="@PROJECT_ROOT@/.venv/bin/python" -m jobhunter.agent
+TimeoutStartSec=2h
+Nice=10
+MemoryMax=3G
