@@ -100,9 +100,9 @@ def parse(comment):
         p
         for p in (re.sub(r"https?://\S+", "", h).strip() for h in head[1:])
         if p
-        and target.role(p, jobs.ROLE)
+        and target.role(p)
         and (target.profession() or not NOT_ENGINEERING.search(p))
-        and not (target.senior(p) if target.profession() else jobs.SENIOR.search(p))
+        and not target.senior(p)
     ]
     if not roles:
         return None

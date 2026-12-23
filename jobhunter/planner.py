@@ -30,7 +30,7 @@ GOAL = "Get interviews for roles that truly fit the candidate. A wrong applicati
 RULES = """You plan the next steps of a job application agent for one candidate. Work towards GOAL.
 
 Decide every opening in OPENINGS. Call read_jobs before you decide: a title is not enough.
-- apply: the candidate meets every stated requirement that would rule them out (level, years, place, dates, pay, skills).
+- apply: the candidate meets every stated requirement that would rule them out (level, years, place, dates, pay, skills),\n  including any bond or minimum term longer than the time the candidate says they are available for.
 - ask_user: one specific fact about the candidate is missing and would settle it. Name that fact in the reason.
 - skip: a stated fact rules the candidate out or breaks GOAL, or the post is closed, out of date, a scam that asks for
   money, or not the work the title suggests. Quote that fact in the reason.
@@ -75,11 +75,11 @@ TOOLS = [
             "type": "array",
             "items": {
                 "type": "object",
-                "required": ["id", "action", "reason"],
+                "required": ["id", "reason", "action"],
                 "properties": {
                     "id": {"type": "integer"},
-                    "action": {"type": "string", "enum": list(ACTIONS)},
                     "reason": {"type": "string", "description": "Under 25 words, citing the deciding fact"},
+                    "action": {"type": "string", "enum": list(ACTIONS), "description": "Must follow from the reason"},
                 },
             },
         },
@@ -162,7 +162,10 @@ class Round:
                     raise ValueError("action must be apply, ask_user or skip.")
                 if d["action"] == "apply" and i not in self.read:
                     raise ValueError("read this opening before choosing apply.")
-                self.decisions[i] = (d["action"], " ".join(str(d.get("reason", "")).split())[:300])
+                reason = " ".join(str(d.get("reason", "")).split())
+                if d["action"] == "apply" and re.search(r"\bskip", reason, re.I):
+                    raise ValueError("the reason says skip but the action is apply. Decide again.")
+                self.decisions[i] = (d["action"], reason[:300])
             except (KeyError, TypeError, ValueError) as e:
                 problems.append(f"{d}: {e}"[:300])
         return {"problems": problems, "undecided": self.undecided()}

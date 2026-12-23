@@ -153,6 +153,8 @@ Read this before quoting it:
 - **A gap of one or two is not proof.** On this set, ApplyLamp and career-ops are about level.
 - **Tokens:** on a separate run, ApplyLamp used about 87,900 tokens for all 56 openings, about 1,600 each. career-ops' prompt and reply took about
   34,000 per opening, about 20 times more. career-ops writes a full report for that; ApplyLamp returns a choice and a reason.
+- **A later score is tuned on this test.** After these runs we added a rule about bonds and a check for a reason that says skip beside an apply.
+  ApplyLamp then scored 49, 49, 49 (`evals/benchmark/ours_after_fix.json`). The other tools had no such chance, so do not compare that with theirs.
 - **Only the choice of jobs was measured**, not resume writing, form filling, sending or finding jobs.
 - **career-ops was run through its free Gemini script**, on a small model. It is designed for stronger agent CLIs, where it may do better.
 - AIHawk was not tested: it needs a paid key.

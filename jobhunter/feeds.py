@@ -4,6 +4,7 @@ import email
 import email.policy
 import imaplib
 import json
+import os
 import re
 from datetime import date, datetime, timedelta
 from html import unescape
@@ -252,6 +253,9 @@ def parse_alert(page, pattern, address):
 
 def alerts(db, log):
     """Read job-alert emails (read-only, only from the senders above)."""
+    outreach.load_env()
+    if not (os.environ.get("GMAIL_ADDRESS") and os.environ.get("GMAIL_APP_PASSWORD")):
+        return  # Gmail is optional
     user, password = outreach.credentials()
     since = (date.today() - timedelta(days=2)).strftime("%d-%b-%Y")
     new = mails = 0

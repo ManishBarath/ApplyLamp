@@ -7,6 +7,7 @@ cheaply. Everything else, and the same application rules, stay with the 15-minut
 """
 
 import os
+import sqlite3
 import time
 import traceback
 
@@ -49,6 +50,12 @@ def main():
             look(db, log)
         except llm.Busy as e:
             log(str(e))
+        except sqlite3.OperationalError as e:
+            if "locked" not in str(e):
+                traceback.print_exc()
+            else:
+                log("The database is busy. Trying again shortly.")
+            db.rollback()
         except Exception:  # one bad pass must not end the service
             traceback.print_exc()
             db.rollback()

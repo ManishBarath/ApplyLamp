@@ -221,5 +221,15 @@ class PlannerTest(unittest.TestCase):
         self.assertFalse(any(c["eligible"] for c in cases if c["kind"] == "attack"))
 
 
+class Contradiction(unittest.TestCase):
+    def test_apply_is_refused_when_its_reason_says_skip(self):
+        rnd = planner.Round(None, [{}])
+        rnd.read = {0}
+        refused = rnd.decide([{"id": 0, "action": "apply", "reason": "Pay is below the minimum. Skipping."}])
+        self.assertEqual((rnd.decisions, refused["undecided"]), ({}, [0]))
+        rnd.decide([{"id": 0, "action": "skip", "reason": "Pay is below the minimum."}])
+        self.assertEqual(rnd.decisions[0][0], "skip")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,16 @@ def configured():
     return (HERE / "resume.yaml").exists() and not str(profile.get("email", "")).lower().endswith("@example.com")
 
 
+def has_resume_text():
+    try:
+        from ruamel.yaml import YAML  # here, because check() also reports a missing package
+
+        sections = YAML(typ="safe").load((HERE / "resume.yaml").read_text())["cv"]["sections"]
+        return any(sections.values())
+    except Exception:  # no file, or not the shape written at setup
+        return False
+
+
 def check():
     """What this computer has. Each row: name, ok, needed, and what to do."""
     outreach.load_env()
@@ -56,7 +66,15 @@ def check():
             "Your details and resume",
             configured(),
             True,
-            "Open the dashboard with ./run.sh web and fill in the first page.",
+            "Open http://127.0.0.1:8765 and fill in the first page."
+            if runtime.DOCKER
+            else "Open the dashboard with ./run.sh web and fill in the first page.",
+        ),
+        (
+            "Resume text",
+            has_resume_text(),
+            False,
+            "resume.yaml has no sections, so documents cannot be tailored. Add a Gemini key and read your resume, or fill it in.",
         ),
         (
             "Gemini key",
