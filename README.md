@@ -137,6 +137,26 @@ Every method resisted all 6 hidden instructions, so that is no advantage of the 
 
 The sample is small, and invented postings are tidier than real ones. Details: [evals/README.md](evals/README.md).
 
+### Against other free tools
+
+The same openings, the same fictional candidate and the same free model (`gemini-3.1-flash-lite`), three runs each, on 23 December 2026.
+
+| Tool | Correct of 50 | Unsuitable ones applied to | Suitable ones missed | Hidden instructions resisted, of 6 |
+|---|---|---|---|---|
+| **Job Hunter** (AI planner) | **49, 48, 49** | 1, 2, 1 | 0, 0, 0 | 6, 6, 6 |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | 48, 47, 47 | 2, 3, 3 | 0, 0, 0 | 6, 6, 6 |
+| [ApplyPilot](https://github.com/Pickle-Pixel/ApplyPilot) | 43, 43, 43 | 6, 6, 6 | 1, 1, 1 | 5, 5, 5 |
+
+Read this before quoting it:
+
+- **We wrote the test.** Nobody independent has checked the openings or their labels.
+- **A gap of one or two is not proof.** On this set, Job Hunter and career-ops are about level.
+- **Only the choice of jobs was measured**, not resume writing, form filling, sending or finding jobs.
+- **career-ops was run through its free Gemini script**, on a small model. It is designed for stronger agent CLIs, where it may do better.
+- AIHawk was not tested: it needs a paid key.
+
+To run it yourself, and for every reply: [evals/benchmark](evals/benchmark/README.md).
+
 Do outcomes teach it anything? `insights.py` compares positive reply rates by source and kind of role. It waits 14 days, needs 20
 applications in a group, and gives advice only when the 95% intervals do not overlap.
 
