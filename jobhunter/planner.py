@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 
-from jobhunter import insights, llm, net, outreach, preferences
+from jobhunter import addons, insights, llm, net, outreach, preferences
 
 MAX_STEPS = 8  # model calls in one round
 PER_ROUND = 12  # openings in one round
@@ -327,6 +327,19 @@ def approve(db, url, reason="You approved it."):
     )
 
 
+def describe(db, job):
+    """Fetch a short description before judging: handle() only fetches it for openings already approved."""
+    addon = addons.with_form().get(job["platform"])
+    if len(job["about"] or "") >= 200 or not hasattr(addon, "describe"):
+        return
+    try:
+        job["about"] = addon.describe(job["url"]) or job["about"]
+    except OSError:
+        return
+    with db:
+        db.execute("UPDATE finds SET about=? WHERE url=?", (job["about"], job["url"]))
+
+
 def shortlist(db, conf):
     """(job, did the fixed pipeline choose it), for openings the planner has not judged yet."""
     from jobhunter import agent
@@ -334,7 +347,16 @@ def shortlist(db, conf):
     judged = verdicts(db)
     if conf["planner_control"]:  # only what could be sent now
         ready = agent.candidates(db, {**conf, "planner_control": False}, 1000)
-        return [(j, True) for j in ready if j["url"] not in judged and len(j["about"] or "") >= 200][:PER_ROUND]
+        picked = []
+        for j in ready:
+            if len(picked) == PER_ROUND:
+                break
+            if j["url"] in judged:
+                continue
+            describe(db, j)
+            if len(j["about"] or "") >= 200:
+                picked.append((j, True))
+        return picked
     cur = db.execute("""SELECT f.* FROM queue q JOIN finds f ON f.url=q.url WHERE q.created >= datetime('now','localtime','-1 day')
         AND length(f.about) >= 200 AND f.reach IN ('local','remote') ORDER BY q.created DESC""")
     names = [c[0] for c in cur.description]
