@@ -29,3 +29,4 @@ priority_workday.txt
 ui/demo/
 .apply.lock
 evals/benchmark/.partial.json
+brag-output*/

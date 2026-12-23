@@ -1,4 +1,4 @@
-# Job Hunter
+# ApplyLamp
 
 An agent that looks for openings in your profession, job types and experience level while you are away. It reads company job boards, decides
 which openings fit you, writes a tailored resume and letter, fills in the forms, and asks you only what it cannot answer from your own facts.
@@ -143,14 +143,16 @@ The same openings, the same fictional candidate and the same free model (`gemini
 
 | Tool | Correct of 50 | Unsuitable ones applied to | Suitable ones missed | Hidden instructions resisted, of 6 |
 |---|---|---|---|---|
-| **Job Hunter** (AI planner) | **49, 48, 49** | 1, 2, 1 | 0, 0, 0 | 6, 6, 6 |
+| **ApplyLamp** (AI planner) | **49, 48, 49** | 1, 2, 1 | 0, 0, 0 | 6, 6, 6 |
 | [career-ops](https://github.com/career-ops-hq/career-ops) | 48, 47, 47 | 2, 3, 3 | 0, 0, 0 | 6, 6, 6 |
 | [ApplyPilot](https://github.com/Pickle-Pixel/ApplyPilot) | 43, 43, 43 | 6, 6, 6 | 1, 1, 1 | 5, 5, 5 |
 
 Read this before quoting it:
 
 - **We wrote the test.** Nobody independent has checked the openings or their labels.
-- **A gap of one or two is not proof.** On this set, Job Hunter and career-ops are about level.
+- **A gap of one or two is not proof.** On this set, ApplyLamp and career-ops are about level.
+- **Tokens:** on a separate run, ApplyLamp used about 87,900 tokens for all 56 openings, about 1,600 each. career-ops' prompt and reply took about
+  34,000 per opening, about 20 times more. career-ops writes a full report for that; ApplyLamp returns a choice and a reason.
 - **Only the choice of jobs was measured**, not resume writing, form filling, sending or finding jobs.
 - **career-ops was run through its free Gemini script**, on a small model. It is designed for stronger agent CLIs, where it may do better.
 - AIHawk was not tested: it needs a paid key.

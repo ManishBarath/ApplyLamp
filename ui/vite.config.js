@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import { copyFileSync, renameSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
-// `npm run build` makes dist/, which web.py serves. It is committed, so running Job Hunter needs no Node.
+// `npm run build` makes dist/, which web.py serves. It is committed, so running ApplyLamp needs no Node.
 // `npm run demo` makes demo/, a public website with fictional data and no server.
 const page = {
   name: "demo-page",

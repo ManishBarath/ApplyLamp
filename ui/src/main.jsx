@@ -75,7 +75,7 @@ function App() {
   useEffect(() => { load().catch(() => setFailed(true)); }, []);
   useEffect(() => { document.documentElement.dataset.sky = night ? "night" : "day"; }, [night]);
   const data = useMemo(() => raw && derive(raw), [raw]);
-  useEffect(() => { if (data) document.title = (data.tasks.length ? `(${data.tasks.length}) ` : "") + "Job Hunter"; }, [data]);
+  useEffect(() => { if (data) document.title = (data.tasks.length ? `(${data.tasks.length}) ` : "") + "ApplyLamp"; }, [data]);
   useEffect(() => {
     const hash = () => setPage(here());
     // Coming back to the tab shows what happened meanwhile, unless you are in the middle of something.
@@ -126,7 +126,7 @@ function App() {
   const View = PAGES.find(p => p[0] === page)[3], paused = s?.settings.paused;
   return <MotionConfig reducedMotion="user"><Store.Provider value={s}><div className={"app on-" + page}>
     <Sky data={raw} night={night} page={page} scene={scene} go={go} />
-    <header className="top"><div className="left"><button className="brand" onClick={() => go("home")}>Job Hunter</button>{DEMO && <button className="demo-tag" onClick={() => setPanel({title: "How it works", body: <About />, key: 1})}>Demo<span>: how it works</span></button>}</div>
+    <header className="top"><div className="left"><button className="brand" onClick={() => go("home")}>ApplyLamp</button>{DEMO && <button className="demo-tag" onClick={() => setPanel({title: "How it works", body: <About />, key: 1})}>Demo<span>: how it works</span></button>}</div>
       <nav aria-label="Main">{s && !s.configured ? null : PAGES.map(([k, n, Icon]) => <button key={k} aria-current={k === page ? "page" : undefined} onClick={() => go(k)}>{k === page && <motion.i layoutId="here" transition={spring} />}<Icon size={18} weight={k === page ? "fill" : "regular"} /><span>{n}</span></button>)}</nav>
       <div className="side">{s?.configured && <button className={"state" + (paused ? " off" : "")} onClick={s.pause} aria-label={paused ? "Resume the agent" : "Pause the agent"}>{paused ? <Play size={14} weight="fill" /> : <i />}<span>{paused ? "Paused" : s.last === null ? "Working" : `Working, ${ago(s.last)}`}</span>{!paused && <Pause size={14} weight="fill" />}</button>}
         <button className="round" aria-label="Find anything" title="Find anything (Ctrl K)" onClick={() => setFind(true)}><MagnifyingGlass size={18} weight="bold" /></button><button className="round" aria-label={night ? "Switch to day" : "Switch to night"} onClick={() => setNight(n => { localStorage.sky = n ? "day" : "night"; return !n; })}>{night ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}</button></div></header>
